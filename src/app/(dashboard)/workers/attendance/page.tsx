@@ -2,12 +2,13 @@
 export const dynamic = 'force-dynamic';
 import React, { useState, useEffect, useCallback } from 'react';
 import toast from 'react-hot-toast';
-import { RefreshCw, Wifi, WifiOff, Smartphone, EyeOff, Eye, Copy, AlertCircle, Send } from 'lucide-react';
+import { RefreshCw, Wifi, WifiOff, Smartphone, EyeOff, Eye, Copy, AlertCircle, Send, ScanFace } from 'lucide-react';
 import PageLayout from '@/components/layout/PageLayout';
 import { ONLINE_MS, isRandomMac, tashkentHM, type AttendanceRow, type DayView } from '@/lib/attendance';
 
 // Davomat — xodim telefoni ishxona WiFi'iga ulanganini skaner (davomat-skaner/)
-// aniqlaydi. Bu sahifada: kun holati, telefonni xodimga bog'lash, sozlamalar.
+// aniqlaydi; yuz terminali bo'lsa, skaner uning hodisalarini ham yuboradi.
+// Bu sahifada: kun holati, telefonni xodimga bog'lash, sozlamalar.
 
 interface Device {
   mac: string;
@@ -100,6 +101,8 @@ function StatCard({ label, value, color }: { label: string; value: string | numb
 function StatusCell({ r, isToday }: { r: AttendanceRow; isToday: boolean }) {
   if (!r.arrivedAt) return <span style={{ color: '#f87171', fontWeight: 700 }}>Kelmadi</span>;
   if (isToday && isOnline(r.lastSeenAt)) return <span style={{ color: '#34d399', fontWeight: 700 }}>Ishxonada</span>;
+  // Telefoni bog'lanmagan (faqat yuz terminali) — ketganini bilib bo'lmaydi.
+  if (!r.hasPhone) return <span style={{ color: 'var(--text3)', fontWeight: 700 }}>Kelgan</span>;
   return <span style={{ color: 'var(--text3)', fontWeight: 700 }}>{isToday ? 'Ketgan' : 'Kelgan'}</span>;
 }
 
@@ -184,7 +187,7 @@ export default function AttendancePage() {
   return (
     <PageLayout
       title="Davomat"
-      subtitle="Xodim telefoni ishxona WiFi'iga ulanganda avtomatik belgilanadi"
+      subtitle="Yuz terminali yoki xodim telefoni ishxona WiFi'iga ulanganda avtomatik belgilanadi"
       headerActions={
         <button
           onClick={() => load(day)}
@@ -244,7 +247,7 @@ export default function AttendancePage() {
             <div style={{ color: 'var(--text3)', fontSize: 13, padding: 32, textAlign: 'center' }}>Yuklanmoqda...</div>
           ) : !view || view.rows.length === 0 ? (
             <div style={{ color: 'var(--text3)', fontSize: 13, padding: 32, textAlign: 'center' }}>
-              Hali hech bir telefon xodimga bog'lanmagan.
+              Hali hech bir telefon xodimga bog'lanmagan, yuz terminalida ham hech kim ko'rinmagan.
               <div style={{ fontSize: 12, marginTop: 6 }}>Pastdagi "Qurilmalar" ro'yxatidan har xodimning telefonini tanlang.</div>
             </div>
           ) : (
@@ -265,6 +268,11 @@ export default function AttendancePage() {
                       <td style={S.td}>
                         {r.arrivedAt ? (
                           <span style={{ fontWeight: 700, color: r.late ? '#fbbf24' : 'var(--text)' }}>
+                            {r.source === 'face' && (
+                              <span title="Yuz terminali" style={{ display: 'inline-flex', verticalAlign: '-2px', marginRight: 5, color: '#818cf8' }}>
+                                <ScanFace size={13} />
+                              </span>
+                            )}
                             {r.approx ? `${tashkentHM(r.arrivedAt)} gacha` : tashkentHM(r.arrivedAt)}
                             {r.late && ' · kechikdi'}
                           </span>
@@ -435,7 +443,7 @@ export default function AttendancePage() {
             </div>
             <div className="text-[12px]" style={{ color: 'var(--text2)', lineHeight: 1.6 }}>
               Har kuni <b>{data.settings.report_time}</b> da boshliqqa Telegram'da kim keldi/kelmadi ro'yxati boradi,
-              undan keyin kelganlar alohida xabar bo'lib boradi. Faqat telefoni bog'langan xodimlar hisobga olinadi.
+              undan keyin kelganlar alohida xabar bo'lib boradi. Telefoni bog'langan yoki yuz terminalida ko'ringan xodimlar hisobga olinadi.
               {data.reportSentAt && <> Bugungi hisobot <b>{tashkentHM(data.reportSentAt)}</b> da yuborilgan.</>}
               {!data.settings.notify && <> Hozir <b>o'chiq</b> — telefonlarni bog'lab bo'lgach yoqing.</>}
             </div>

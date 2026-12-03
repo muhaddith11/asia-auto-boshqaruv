@@ -10,6 +10,8 @@ import {
   tashkentHM,
   type DayLite,
   type DayView,
+  type FaceEventIn,
+  type FaceEventLite,
 } from '@/lib/attendance';
 
 // Davomat — bazaga yozish/o'qish va boshliqqa Telegram xabari.
@@ -82,11 +84,64 @@ export async function ingestScan(devices: { mac: string; ip: string | null }[], 
   return { day, seen: devices.length };
 }
 
+// Yuz terminali hodisalari (skaner har daqiqada so'nggi hodisalarni qayta
+// yuboradi — takrorlari (employee_no, event_time) bo'yicha tashlanadi).
+// Xodim raqami workers'da bo'lmasa ham saqlanadi (worker_id = null) —
+// terminalga noto'g'ri ID kiritilgani keyin ko'rinsin.
+export async function ingestFaceEvents(events: FaceEventIn[]) {
+  if (events.length === 0) return { face: 0 };
+  const { data: ws, error: wErr } = await supabase.from('workers').select('id');
+  if (wErr) throw wErr;
+  const known = new Set((ws || []).map((w: any) => String(w.id)));
+  const { error } = await supabase.from('face_events').upsert(
+    events.map((e) => ({
+      employee_no: e.employeeNo,
+      event_time: e.eventTime,
+      worker_id: known.has(e.employeeNo) ? Number(e.employeeNo) : null,
+      day: tashkentDay(e.eventTime),
+    })),
+    { onConflict: 'employee_no,event_time', ignoreDuplicates: true },
+  );
+  if (error) throw error;
+  return { face: events.length };
+}
+
+// Shu kundan oldingi shuncha kunda terminalda ko'ringan xodim bugun kelmasa ham
+// "Kelmadi" ro'yxatida turadi.
+const FACE_TRACK_DAYS = 30;
+
+function minusDays(day: string, n: number): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+async function loadFaceEvents(day: string): Promise<{ today: FaceEventLite[]; trackedIds: number[] }> {
+  const { data, error } = await supabase
+    .from('face_events')
+    .select('worker_id, event_time, day')
+    .gte('day', minusDays(day, FACE_TRACK_DAYS))
+    .lte('day', day)
+    .not('worker_id', 'is', null);
+  if (error) {
+    // Jadval hali yaratilmagan bo'lsa (db/attendance_face.sql) — WiFi davomati ishlayversin.
+    console.warn("Davomat: face_events o'qilmadi:", error.message);
+    return { today: [], trackedIds: [] };
+  }
+  const rows = (data || []) as { worker_id: number; event_time: string; day: string }[];
+  return {
+    today: rows
+      .filter((r) => r.day === day)
+      .map((r) => ({ worker_id: Number(r.worker_id), event_time: r.event_time })),
+    trackedIds: [...new Set(rows.map((r) => Number(r.worker_id)))],
+  };
+}
+
 export async function loadDayView(
   day: string,
   workStart: string,
 ): Promise<{ view: DayView; dayRow: DayLite | null }> {
-  const [workersRes, devicesRes, presenceRes, dayRes] = await Promise.all([
+  const [workersRes, devicesRes, presenceRes, dayRes, face] = await Promise.all([
     supabase.from('workers').select('id, ism').eq('status', 'aktiv'),
     supabase.from('wifi_devices').select('mac, worker_id').not('worker_id', 'is', null),
     supabase.from('wifi_presence').select('mac, first_seen, last_seen').eq('day', day),
@@ -95,6 +150,7 @@ export async function loadDayView(
       .select('scanner_first, scanner_last, report_sent_at, late_notified')
       .eq('day', day)
       .maybeSingle(),
+    loadFaceEvents(day),
   ]);
   for (const r of [workersRes, devicesRes, presenceRes, dayRes]) if (r.error) throw r.error;
 
@@ -106,6 +162,8 @@ export async function loadDayView(
     devices: (devicesRes.data || []).map((d: any) => ({ mac: d.mac, worker_id: Number(d.worker_id) })),
     presence: presenceRes.data || [],
     dayRow,
+    faceEvents: face.today,
+    faceWorkerIds: face.trackedIds,
   });
   return { view, dayRow };
 }
@@ -139,7 +197,7 @@ export async function maybeNotify(settings: AttendanceSettings, now: Date) {
   const nowIso = now.toISOString();
   const day = tashkentDay(now);
   const { view, dayRow } = await loadDayView(day, settings.work_start);
-  if (!dayRow || view.rows.length === 0) return; // hech kimning telefoni bog'lanmagan
+  if (!dayRow || view.rows.length === 0) return; // na telefon bog'langan, na terminalda ko'ringan
 
   if (!dayRow.report_sent_at) {
     if (tashkentHM(now) < settings.report_time) return;
@@ -156,8 +214,9 @@ export async function maybeNotify(settings: AttendanceSettings, now: Date) {
   }
 
   const notified = new Set((dayRow.late_notified || []).map(Number));
+  const sentMs = new Date(dayRow.report_sent_at).getTime();
   const fresh = view.present.filter(
-    (r) => !notified.has(r.workerId) && r.arrivedAt! > dayRow.report_sent_at!,
+    (r) => !notified.has(r.workerId) && new Date(r.arrivedAt!).getTime() > sentMs,
   );
   if (fresh.length === 0) return;
   const { error } = await supabase
