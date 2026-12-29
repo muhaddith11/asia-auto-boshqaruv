@@ -12,7 +12,7 @@ export interface BotWorker {
   foiz: number | null;
   role: string | null;
   is_boss: boolean | null;
-  is_admin: boolean | null; // "tayyor" buyurtmalarga javobgar xodim (chek chiqargandan keyin)
+  is_admin: boolean | null; // narxsiz xizmatga narx qo'yadi, boshqalar mashinasiga ham amal qila oladi
   bolim: string | null; // 'ustaxona' | 'yog' (null → ustaxona)
   telegram: string | null;
 }

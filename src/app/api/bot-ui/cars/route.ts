@@ -28,9 +28,9 @@ export async function GET(req: NextRequest) {
     after(() => cleanupExpiredMessagesThrottled());
 
     // Xodimning o'z tugallanmagan mashinalari.
-    // "Tayyor" (chek chiqarilgan) mashinalar bu ro'yxatda KO'RINMAYDI — chek
-    // chiqqandan so'ng buyurtma ADMIN javobgarligiga o'tadi (topshirish/to'lov
-    // admin panelida bo'ladi), shuning uchun xodim ham, boshliq ham ko'rmaydi.
+    // "Tayyor" (chek chiqarilgan) mashinalar botda HECH KIMGA ko'rinmaydi —
+    // xodimga ham, boshliqqa ham, adminga ham: to'lov va qolgan ishlar saytda
+    // bo'ladi (Buyurtmalar → "Tayyor" filtri).
     const { data: myCars, error: myErr } = await supabase
       .from('orders')
       .select(CAR_FIELDS)
@@ -50,9 +50,7 @@ export async function GET(req: NextRequest) {
     let allCars = null;
     if (worker.is_boss) {
       // Boshliq — faqat ish jarayonidagi (faol) mashinalar. "Tayyor" (chek
-      // chiqarilgan) mashinalar boshliqqa ham KO'RINMAYDI — ular admin
-      // javobgarligiga o'tadi. Topshirilgan VA bekor qilingan mashinalar ham
-      // ro'yxatda yo'q (ketgan/yakunlangan).
+      // chiqarilgan), topshirilgan VA bekor qilingan mashinalar ro'yxatda yo'q.
       const { data: all, error: allErr } = await supabase
         .from('orders')
         .select(CAR_FIELDS)
@@ -67,24 +65,6 @@ export async function GET(req: NextRequest) {
         console.error('cars allErr:', allErr);
       } else {
         allCars = all;
-      }
-    }
-
-    // Admin — "tayyor" (chek chiqarilgan, hali topshirilmagan) buyurtmalarga
-    // javobgar. Faqat adminga barcha tayyor mashinalar ko'rsatiladi (bo'limdan
-    // qat'i nazar), u mijozga topshiradi. Xodim/boshliq bu ro'yxatni ko'rmaydi.
-    let readyCars = null;
-    if (worker.is_admin) {
-      const { data: ready, error: readyErr } = await supabase
-        .from('orders')
-        .select(CAR_FIELDS)
-        .eq('bosqich', 'tayyor')
-        .order('tayyor_vaqti', { ascending: false })
-        .limit(200);
-      if (readyErr) {
-        console.error('cars readyErr:', readyErr);
-      } else {
-        readyCars = ready;
       }
     }
 
@@ -103,7 +83,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Ish sessiyalari — kartada "hozir ishlayapman" holati va jami vaqtni ko'rsatish uchun.
-    const carIds = [...new Set([...(myCars || []), ...(allCars || []), ...(readyCars || []), ...(pricingCars || [])].map((c: { id: number }) => c.id))];
+    const carIds = [...new Set([...(myCars || []), ...(allCars || []), ...(pricingCars || [])].map((c: { id: number }) => c.id))];
     const sessionsByOrder = new Map<number, { totalMinutes: number; openSince: string | null }>();
     if (carIds.length > 0) {
       const { data: sessions } = await supabase
@@ -156,7 +136,6 @@ export async function GET(req: NextRequest) {
       worker: { id: worker.id, ism: worker.ism, is_boss: !!worker.is_boss, is_admin: !!worker.is_admin, bolim: worker.bolim || 'ustaxona' },
       myCars: withSessions(myCars),
       allCars: allCars ? withSessions(allCars) : null,
-      readyCars: readyCars ? withSessions(readyCars) : null,
       pricingCars: pricingCars ? withSessions(pricingCars) : null,
     });
   } catch (err) {
