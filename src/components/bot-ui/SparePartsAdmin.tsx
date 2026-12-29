@@ -11,6 +11,7 @@ import {
   uploadSparePartImage, compressImageFile,
 } from '@/components/bot-ui/botClient';
 import { BOLIMLAR, bolimMeta, normalizeBolim } from '@/lib/departments';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   identity: Identity;
@@ -165,7 +166,7 @@ export default function SparePartsAdmin({ identity, onBack }: Props) {
   const carLabel = (p: SparePart) => {
     if (!p.brand && (!p.mashina || p.mashina === 'UMUMIY')) return 'Umumiy';
     if (p.brand && (!p.mashina || p.mashina === 'UMUMIY')) return `${p.brand} — barcha`;
-    return [p.brand, p.mashina].filter(Boolean).join(' ');
+    return mashinaNomi([p.brand, p.mashina].filter(Boolean).join(' '));
   };
 
   // ─────────────────────────── FORMA ───────────────────────────

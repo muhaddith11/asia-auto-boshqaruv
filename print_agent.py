@@ -6,6 +6,7 @@ import win32ui
 import win32con
 import win32gui
 import os
+import re
 import sys
 import msvcrt
 from PIL import Image
@@ -278,6 +279,11 @@ class Printer:
         return y + bar_h + self.px(2)
 
 # ── Chek ──────────────────────────────────────────────
+def mashina_nomi(value):
+    """"Boshqa Porsche Taycan" -> "Porsche Taycan": "Boshqa" katalog bo'limi, mashina nomi emas.
+    Saytdagi src/lib/mashinaNomi.ts bilan bir xil qoida."""
+    return re.sub(r"^boshqa\s+(?=\S)", "", str(value or "").strip(), flags=re.IGNORECASE)
+
 def print_receipt(order):
     try:
         now      = datetime.now().strftime("%d.%m.%Y %H:%M")
@@ -317,7 +323,7 @@ def print_receipt(order):
         y  = p.row(y, "Buyurtma :", f"#{order['id']}")
         y  = p.row(y, "Sana     :", now)
         y  = p.row(y, "Mijoz    :", str(order.get("ism", ""))[:28])
-        y  = p.row(y, "Mashina  :", str(order.get("mashina", ""))[:28])
+        y  = p.row(y, "Mashina  :", mashina_nomi(order.get("mashina"))[:28])
         if order.get("raqam"):
             y = p.row(y, "Raqam    :", str(order["raqam"]).upper())
         if worker_str:

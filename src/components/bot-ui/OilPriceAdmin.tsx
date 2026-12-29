@@ -8,6 +8,7 @@ import {
 import {
   Identity, OilPrice, fetchOilPrices, saveOilPrice, deleteOilPriceApi,
 } from '@/components/bot-ui/botClient';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   identity: Identity;
@@ -335,7 +336,7 @@ export default function OilPriceAdmin({ identity, onBack }: Props) {
                   </div>
                   {p.mashina && p.mashina !== 'UMUMIY' && (
                     <div className="flex items-center gap-1 text-[11px] text-gray-400 mt-1">
-                      <Car className="w-3 h-3 shrink-0" /> <span className="truncate">{p.mashina}</span>
+                      <Car className="w-3 h-3 shrink-0" /> <span className="truncate">{mashinaNomi(p.mashina)}</span>
                     </div>
                   )}
                   <div className="flex items-center gap-3 text-[12px] mt-1">

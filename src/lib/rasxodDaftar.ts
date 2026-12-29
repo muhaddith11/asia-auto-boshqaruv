@@ -16,6 +16,8 @@
 // Test: rasxodDaftar.spec.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { mashinaNomi } from '@/lib/mashinaNomi';
+
 export interface RasxodItem {
   id: number;
   car_id: number;
@@ -452,7 +454,7 @@ export function suggestCars(query: string, sources: CarSuggestionSource[], limit
     seen.add(key);
     const ism = (src.ism ?? '').trim();
     out.push({
-      mashina: (src.mashina ?? '').trim(),
+      mashina: mashinaNomi(src.mashina),
       raqam: (src.raqam ?? '').trim().toUpperCase(),
       mijoz: PLACEHOLDER_NAMES.has(ism.toLowerCase()) ? '' : ism,
       tel: (src.tel ?? '').trim(),

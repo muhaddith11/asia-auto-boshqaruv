@@ -5,6 +5,7 @@ import { Buyurtma } from '@/types';
 import { useStore } from '@/store/useStore';
 import { triggerDownload } from '@/lib/export';
 import toast from 'react-hot-toast';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface InvoiceModalProps {
   order: Buyurtma;
@@ -164,7 +165,7 @@ export default function InvoiceModal({ order, onClose }: InvoiceModalProps) {
                 ['SANA',     `${order.sana} ${printTime}`],
                 ['MIJOZ',    order.ism],
                 ...(order.tel ? [['TEL', order.tel]] : []),
-                ['MASHINA',  order.mashina],
+                ['MASHINA',  mashinaNomi(order.mashina)],
                 ...(order.raqam ? [['RAQAM', String(order.raqam).toUpperCase()]] : []),
               ].map(([k, v]) => (
                 <div key={k} style={cell}>

@@ -9,6 +9,7 @@ import { exportToCSV } from '@/lib/export';
 import { fetchDaftar } from '@/lib/rasxodDaftarClient';
 import { Target, Banknote, Receipt, FileSpreadsheet, FileText, Loader2, Package } from 'lucide-react';
 import type { Buyurtma } from '@/types';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Boshliq uchun "Ishxona bo'yicha" hisobot.
@@ -125,7 +126,7 @@ export default function BossBusinessReport() {
     exportToCSV('boshliq_buyurtmalar', orderRows.map(({ row, order, parts, zapchast, foyda }) => ({
       sana: row._displayDate,
       mijoz: row._mijoz,
-      mashina: order?.mashina || '',
+      mashina: mashinaNomi(order?.mashina),
       xizmatlar: order?.srv || 0,
       zapchastlar: parts.map((p) => `${p.nom} x${p.qty}`).join('; '),
       zapchast_summa: zapchast,
@@ -312,7 +313,7 @@ export default function BossBusinessReport() {
                 <tr key={row._id} style={{ borderBottom: '1px solid var(--border)' }}>
                   <td style={{ padding: '12px 20px', fontSize: 11, color: 'var(--text3)', whiteSpace: 'nowrap' }}>{row._displayDate}</td>
                   <td style={{ padding: '12px 20px', fontSize: 12, fontWeight: 700, color: 'white', whiteSpace: 'nowrap' }}>{row._mijoz || '—'}</td>
-                  <td style={{ padding: '12px 20px', fontSize: 12, color: 'var(--text2)', whiteSpace: 'nowrap' }}>{order?.mashina} {order?.raqam ? `· ${order.raqam}` : ''}</td>
+                  <td style={{ padding: '12px 20px', fontSize: 12, color: 'var(--text2)', whiteSpace: 'nowrap' }}>{mashinaNomi(order?.mashina)} {order?.raqam ? `· ${order.raqam}` : ''}</td>
                   <td style={{ padding: '12px 20px', fontSize: 12, color: 'var(--text2)', whiteSpace: 'nowrap' }}>{fmt(order?.srv || 0)}</td>
                   <td style={{ padding: '12px 20px', fontSize: 12, color: 'var(--text2)', maxWidth: 300 }}>
                     {parts.length === 0 ? (

@@ -4,6 +4,7 @@ import { Telegraf } from 'telegraf';
 import { identifyWorker } from '@/lib/botWorker';
 import { cleanupExpiredMessagesThrottled } from '@/lib/messageCleanup';
 import { chekNusxaChatlari } from '@/lib/chekRecipients';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 export const dynamic = 'force-dynamic';
 
@@ -131,7 +132,7 @@ export async function POST(req: NextRequest) {
 👤 Usta: ${owner?.ism || order.qabul_xodim_nomi || '-'}
 📞 Tel: ${owner?.tel || '-'}
 
-🚗 Avto: ${order.mashina}
+🚗 Avto: ${mashinaNomi(order.mashina)}
 🔢 Davlat raqami: ${order.raqam || '-'}
 🛣 Probeg: ${order.km ? order.km + ' km' : '-'}
 🕒 Sana: ${sanasi}

@@ -17,6 +17,7 @@ import SparePartsAdmin from '@/components/bot-ui/SparePartsAdmin';
 import OilPriceAdmin from '@/components/bot-ui/OilPriceAdmin';
 import { resolveIdentity, fetchCars, stageMeta, fmtTime, Car } from '@/components/bot-ui/botClient';
 import { bolimMeta } from '@/lib/departments';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 type View = 'home' | 'price' | 'detail' | 'complete' | 'boss' | 'points' | 'catalog' | 'oilPrices';
 
@@ -337,7 +338,7 @@ export default function BotUIPage() {
                       >
                         <div className="min-w-0">
                           <div className="font-bold truncate">
-                            {c.mashina} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}
+                            {mashinaNomi(c.mashina)} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}
                           </div>
                           <div className="text-xs text-gray-500 mt-1">
                             👤 {c.qabul_xodim_nomi}
@@ -380,7 +381,7 @@ export default function BotUIPage() {
                       >
                         <div className="min-w-0">
                           <div className="font-bold truncate">
-                            {c.mashina} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}
+                            {mashinaNomi(c.mashina)} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}
                           </div>
                           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                             <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300">
@@ -430,7 +431,7 @@ export default function BotUIPage() {
                       >
                         <div className="min-w-0">
                           <div className="font-bold truncate">
-                            {c.mashina} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}
+                            {mashinaNomi(c.mashina)} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}
                           </div>
                           <div className="flex items-center gap-2 mt-1.5">
                             <span
@@ -521,7 +522,7 @@ export default function BotUIPage() {
           {view === 'complete' && (
             <div className="slide-in">
               <div className="mb-4 text-sm text-gray-400">
-                🚗 {selectedCar?.mashina} {selectedCar?.raqam ? `· ${selectedCar.raqam}` : ''} — chek chiqarish
+                🚗 {mashinaNomi(selectedCar?.mashina)} {selectedCar?.raqam ? `· ${selectedCar.raqam}` : ''} — chek chiqarish
               </div>
               {completeStep === 1 && (
                 <StepServices

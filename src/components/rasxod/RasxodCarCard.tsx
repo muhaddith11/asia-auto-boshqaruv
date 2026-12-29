@@ -11,6 +11,7 @@ import {
   type CarHolat, type ItemInput, type RasxodCar, type RasxodItem,
 } from '@/lib/rasxodDaftar';
 import { btn, COLOR, fmt, iconBtn, inputStyle } from './styles';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // Daftardagi bitta mashina: ma'lumoti, jami/to'langan/qoldiq va rasxod qatorlari.
 // Amallar ota komponentda (API + holat); true — muvaffaqiyatli.
@@ -92,7 +93,7 @@ export default function RasxodCarCard({
           </div>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 15, fontWeight: 800, color: 'white' }}>{car.mashina || 'Mashina'}</span>
+              <span style={{ fontSize: 15, fontWeight: 800, color: 'white' }}>{mashinaNomi(car.mashina) || 'Mashina'}</span>
               {car.raqam && (
                 <span style={{ padding: '1px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.04)', fontSize: 11.5, fontWeight: 800, color: '#e2e8f0', letterSpacing: '0.05em' }}>
                   {car.raqam}

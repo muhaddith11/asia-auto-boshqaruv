@@ -21,6 +21,7 @@ import { useStore } from '@/store/useStore';
 import RasxodCarCard from './RasxodCarCard';
 import RasxodCarModal from './RasxodCarModal';
 import { btn, COLOR, errorText, fmt, inputStyle } from './styles';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Rasxod daftari — mashinaga qilingan, lekin KASSADAN AYIRILMAGAN rasxodlar.
@@ -45,7 +46,7 @@ const TABS: { key: DaftarTab; label: string }[] = [
   { key: 'all', label: 'Barchasi' },
 ];
 
-const carName = (car: RasxodCar) => car.mashina || car.raqam || 'Mashina';
+const carName = (car: RasxodCar) => mashinaNomi(car.mashina) || car.raqam || 'Mashina';
 
 export default function RasxodDaftar({ header }: { header: React.ReactNode }) {
   const [cars, setCars] = useState<RasxodCar[] | null>(null);
@@ -285,7 +286,7 @@ export default function RasxodDaftar({ header }: { header: React.ReactNode }) {
       return;
     }
     exportToCSV('rasxod_daftari', rows, [
-      { key: 'mashina', label: 'Mashina', format: (r) => r.car.mashina },
+      { key: 'mashina', label: 'Mashina', format: (r) => mashinaNomi(r.car.mashina) },
       { key: 'raqam', label: 'Raqam', format: (r) => r.car.raqam ?? '' },
       { key: 'mijoz', label: 'Mijoz', format: (r) => r.car.mijoz ?? '' },
       { key: 'tel', label: 'Telefon', format: (r) => (r.car.tel ? formatPhone(r.car.tel) : '') },
@@ -385,7 +386,7 @@ export default function RasxodDaftar({ header }: { header: React.ReactNode }) {
           color={engUzoqColor}
           label="Eng uzoq kutayotgan"
           value={engUzoq ? `${engUzoq.kun} kun` : '—'}
-          hint={engUzoq ? [engUzoq.mashina, engUzoq.raqam].filter(Boolean).join(' · ') : "Kutayotgan rasxod yo'q"}
+          hint={engUzoq ? [mashinaNomi(engUzoq.mashina), engUzoq.raqam].filter(Boolean).join(' · ') : "Kutayotgan rasxod yo'q"}
           onClick={engUzoq ? () => { setTab('kutilmoqda'); setSearch(''); setHighlightId(engUzoq.carId); } : undefined}
         />
       </div>
@@ -520,7 +521,7 @@ export default function RasxodDaftar({ header }: { header: React.ReactNode }) {
 function ishxonaConfirmText(car: RasxodCar, item: RasxodItem): string {
   const paid = paidAmount(item);
   const amount = item.summa - paid;
-  const label = [car.mashina, car.raqam].filter(Boolean).join(' · ') || 'Mashina';
+  const label = [mashinaNomi(car.mashina), car.raqam].filter(Boolean).join(' · ') || 'Mashina';
   return (
     `"${item.nom}" (${label}) — ${fmt(amount)} so'm` +
     (paid > 0 ? ` (mijoz to'lagan ${fmt(paid)} so'mdan tashqari qoldiq)` : '') +

@@ -1,4 +1,5 @@
 import { Telegraf } from 'telegraf';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 const tgToken = process.env.TELEGRAM_BOT_TOKEN;
 // Guruh va mavzu ID lari (maxfiy emas) — default qiymat sifatida yozildi.
@@ -22,7 +23,7 @@ function asArray(v: any): any[] {
 export async function notifyOrderReady(order: any) {
   if (!tgBot || !tgGroupId || !order) return;
   try {
-    const mashina = order.mashina || 'Avtomobil';
+    const mashina = mashinaNomi(order.mashina) || 'Avtomobil';
     const raqam = order.raqam ? String(order.raqam).toUpperCase() : '—';
 
     const services = asArray(order.services);

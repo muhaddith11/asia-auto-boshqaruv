@@ -6,6 +6,7 @@ import { cleanupExpiredMessagesThrottled } from '@/lib/messageCleanup';
 import { diffRemovedZaps } from '@/lib/zapArchive';
 import { archiveRemovedZaps } from '@/lib/zapArchiveRepo';
 import { chekNusxaChatlari } from '@/lib/chekRecipients';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 const adminId = process.env.ADMIN_TELEGRAM_ID;
@@ -276,7 +277,7 @@ export async function POST(req: NextRequest) {
 👤 Usta: ${workerName}
 📞 Tel: ${worker.tel || workerPhone || '-'}
 
-🚗 Avto: ${receiptCar}
+🚗 Avto: ${mashinaNomi(receiptCar)}
 🔢 Davlat raqami: ${receiptPlate || '-'}
 🛣 Probeg: ${probeg ? probeg + ' km' : '-'}
 🕒 Sana: ${new Date().toLocaleString('ru-RU', { timeZone: 'Asia/Tashkent' })}
@@ -383,7 +384,7 @@ ${holdZap}
 👤 Usta: ${workerName}
 📞 Tel: ${workerPhone || '-'}
 
-🚗 Avto: ${receiptCar}
+🚗 Avto: ${mashinaNomi(receiptCar)}
 🔢 Davlat raqami: ${receiptPlate || '-'}
 🛣 Probeg: ${probeg ? probeg + ' km' : '-'}
 🕒 Sana: ${sanasi}

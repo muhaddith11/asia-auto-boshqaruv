@@ -1,6 +1,8 @@
 // SMS Service — Eskiz.uz orqali haqiqiy SMS yuboradi
 // Server tomoni: /api/send-sms/route.ts
 
+import { mashinaNomi } from '@/lib/mashinaNomi';
+
 export const sendSMS = async (phone: string, message: string) => {
   const res = await fetch('/api/send-sms', {
     method:  'POST',
@@ -31,9 +33,9 @@ export const notifyTelegramGroup = async (orderId: string | number) => {
 export const getStatusMessage = (status: string, orderId: string, mashina: string) => {
   const templates: Record<string, string> = {
     'yaratildi':
-      `Assalomu alaykum! Sizning #${orderId} raqamli buyurtmangiz qabul qilindi. Mashina: ${mashina}. AsiaAutoService.`,
+      `Assalomu alaykum! Sizning #${orderId} raqamli buyurtmangiz qabul qilindi. Mashina: ${mashinaNomi(mashina)}. AsiaAutoService.`,
     'tamirlanmoqda':
-      `Hurmatli mijoz! #${orderId} buyurtmangiz bo'yicha ishlar boshlandi. Mashina: ${mashina}. AsiaAutoService.`,
+      `Hurmatli mijoz! #${orderId} buyurtmangiz bo'yicha ishlar boshlandi. Mashina: ${mashinaNomi(mashina)}. AsiaAutoService.`,
     'tulangan':
       `Xushxabar! #${orderId} buyurtmangiz yakunlandi. Mashinangizni olib ketishingiz mumkin. AsiaAutoService.`,
     'bekor qilingan':
@@ -51,6 +53,6 @@ export const getDebtReminderMessage = (ism: string, qarz: number) => {
 
 // Texnik xizmat (TO) eslatmasi — oxirgi tashrif ancha oldin bo'lsa
 export const getServiceReminderMessage = (ism: string, mashina?: string) => {
-  const avto = mashina ? ` (${mashina})` : '';
+  const avto = mashina ? ` (${mashinaNomi(mashina)})` : '';
   return `Assalomu alaykum, ${ism || 'mijoz'}! Mashinangiz${avto} navbatdagi texnik ko'rikdan o'tish vaqti keldi. Sizni AsiaAutoService'da kutamiz!`;
 };

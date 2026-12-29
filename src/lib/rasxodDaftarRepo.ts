@@ -4,6 +4,7 @@ import {
   joinCarsWithItems, paidAmount, sortItems, tashkentDate,
   type CarInput, type ItemInput, type RasxodCar, type RasxodCarRow, type RasxodItem,
 } from '@/lib/rasxodDaftar';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Rasxod daftari (rasxod_cars + rasxod_items) bilan ishlash — server-only.
@@ -268,7 +269,7 @@ export async function writeOffToIshxona(carId: number, itemId: number): Promise<
   if (carErr) throw new Error(carErr.message);
   const car = carRows?.[0];
   if (!car) throw new NotFoundError('Mashina topilmadi');
-  const carLabel = [str(car.mashina), str(car.raqam)].filter(Boolean).join(' ');
+  const carLabel = [mashinaNomi(str(car.mashina)), str(car.raqam)].filter(Boolean).join(' ');
 
   const { data: op, error: opErr } = await db()
     .from('operations')

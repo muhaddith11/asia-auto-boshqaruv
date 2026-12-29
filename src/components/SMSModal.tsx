@@ -6,6 +6,7 @@ import PhoneInput from '@/components/PhoneInput';
 import { normalizePhone } from '@/lib/phone';
 import { Buyurtma } from '@/types';
 import { sendSMS, getStatusMessage, notifyTelegramGroup } from '@/services/smsService';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface SMSModalProps {
   order: Buyurtma;
@@ -91,7 +92,7 @@ export default function SMSModal({ order, onClose }: SMSModalProps) {
            <div className="p-4 bg-white/5 rounded-xl space-y-2">
               <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Xabar matni</div>
               <p className="text-[12px] text-slate-300 leading-relaxed italic">
-                "{order.mashina} bo'yicha ishlar yakunlandi. Jami to'lov: {order.final.toLocaleString()} so'm."
+                "{mashinaNomi(order.mashina)} bo'yicha ishlar yakunlandi. Jami to'lov: {order.final.toLocaleString()} so'm."
               </p>
            </div>
         </div>

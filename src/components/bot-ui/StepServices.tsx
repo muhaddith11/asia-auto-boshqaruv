@@ -4,6 +4,7 @@ import { useBotOrderStore } from '@/store/useBotOrderStore';
 import { ArrowRight, ArrowLeft, Check, PlusCircle, Trash2, Loader2, Droplet } from 'lucide-react';
 import { Identity, OilPrice, fetchOilPrices } from '@/components/bot-ui/botClient';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface StepServicesProps {
   catalog: any;
@@ -134,7 +135,7 @@ export default function StepServices({ catalog, bolim, identity, onNext, onPrev 
                       <div>
                         <h3 className="text-gray-200 text-sm font-medium">{o.nom}</h3>
                         {o.mashina && o.mashina !== 'UMUMIY' && (
-                          <p className="text-gray-500 text-xs">{o.mashina}</p>
+                          <p className="text-gray-500 text-xs">{mashinaNomi(o.mashina)}</p>
                         )}
                       </div>
                     </div>

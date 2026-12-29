@@ -17,6 +17,7 @@
 
 import { orderKassaTotal, type BossZapLike } from './bossProfit';
 import { isTolanganHisobda } from './hisobsizTolangan';
+import { mashinaNomi } from './mashinaNomi';
 
 export interface LedgerOpLike {
   id: number | string;
@@ -153,7 +154,7 @@ export function buildLedgerRows(
         _displayDate: display,
         _rawDate: raw,
         _category: "Buyurtma to'lovi",
-        _izoh: `Buyurtma #${b.id} - ${b.mashina || ''}${alohida > 0 ? ` | Alohida zapchast: ${alohida.toLocaleString()}` : ''}`,
+        _izoh: `Buyurtma #${b.id} - ${mashinaNomi(b.mashina)}${alohida > 0 ? ` | Alohida zapchast: ${alohida.toLocaleString()}` : ''}`,
         _mijoz: b.ism || '',
         _amount: kassaSumma,
         _method: 'NAQD',

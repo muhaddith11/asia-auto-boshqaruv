@@ -17,6 +17,7 @@ import PhoneInput from '@/components/PhoneInput';
 import { normalizePhone } from '@/lib/phone';
 import { normalize } from '@/store/useStore';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi, mashinaTanlovi } from '@/lib/mashinaNomi';
 
 const STATUS_TABS = [
   { key: 'yaratildi', label: 'Yaratildi', color: '#64748b' },
@@ -290,7 +291,7 @@ export default function EditOrderPage({ params }: { params: Promise<{ id: string
         </button>
         <div>
           <h1 className="text-[16px] font-black text-white uppercase tracking-tight">Buyurtmani Tahrirlash #{orderId}</h1>
-          <p className="text-[11px] text-slate-500 font-bold uppercase tracking-widest">{form.ism} | {form.mashina}</p>
+          <p className="text-[11px] text-slate-500 font-bold uppercase tracking-widest">{form.ism} | {mashinaNomi(form.mashina)}</p>
         </div>
       </div>
 
@@ -362,9 +363,9 @@ export default function EditOrderPage({ params }: { params: Promise<{ id: string
                 <select style={S.select} value={form.mashina} onChange={e => setForm({ ...form, mashina: e.target.value })}>
                   {/* Always include the order's current car even if not in mashinalar list */}
                   {form.mashina && !mashinalar.includes(form.mashina) && (
-                    <option value={form.mashina}>{form.mashina}</option>
+                    <option value={form.mashina}>{mashinaNomi(form.mashina)}</option>
                   )}
-                  {mashinalar.map(m => <option key={m} value={m}>{m}</option>)}
+                  {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
                 </select>
               </div>
               <div>

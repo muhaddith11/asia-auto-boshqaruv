@@ -54,6 +54,7 @@ import {
   type RasxodCar,
 } from '@/lib/rasxodDaftar';
 import type { LedgerRow } from '@/lib/businessLedger';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // ───────────────────────────── Kirish ma'lumotlari ─────────────────────────────
 
@@ -458,7 +459,7 @@ function rasxodSection(input: MonthlyReportInput): Array<Paragraph | Table> {
     (s, c) => ({ jami: s.jami + c.st.jami, tulangan: s.tulangan + c.st.tulangan, qoldiq: s.qoldiq + c.st.qoldiq }),
     { jami: 0, tulangan: 0, qoldiq: 0 },
   );
-  const carTitle = (c: RasxodCar) => (c.mashina && c.mashina.trim() ? c.mashina.trim() : 'Mashina (nomi kiritilmagan)');
+  const carTitle = (c: RasxodCar) => mashinaNomi(c.mashina) || 'Mashina (nomi kiritilmagan)';
 
   // Umumiy jadval
   const SW = [500, 3150, 1450, 1500, 1500, 1538];

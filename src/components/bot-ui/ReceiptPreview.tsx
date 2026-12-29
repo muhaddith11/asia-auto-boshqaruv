@@ -2,6 +2,7 @@
 import { useBotOrderStore } from '@/store/useBotOrderStore';
 import { ArrowLeft, CheckCircle2, FileText, Check, Receipt } from 'lucide-react';
 import { Car } from '@/components/bot-ui/botClient';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface ReceiptPreviewProps {
   car: Car | null; // oldin kiritilgan rasxodlarni "umumiy to'lov"ga qo'shib ko'rsatish uchun
@@ -35,7 +36,7 @@ export default function ReceiptPreview({ car, onPrev, onSubmit, isSubmitting }: 
         <div className="grid grid-cols-2 gap-4 gap-y-6 text-sm">
           <div>
             <p className="text-gray-500 mb-1">Rusum</p>
-            <p className="font-semibold text-white text-base">{store.brand} {store.model}</p>
+            <p className="font-semibold text-white text-base">{mashinaNomi(`${store.brand} ${store.model}`)}</p>
           </div>
           <div>
             <p className="text-gray-500 mb-1">Davlat Raqami</p>

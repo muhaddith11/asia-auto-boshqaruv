@@ -4,6 +4,7 @@ import { Plus, Trash2, Package } from 'lucide-react';
 import { normalize } from '@/lib/normalize';
 import { Zapchast } from '@/types';
 import { S, PartRow } from './formStyles';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   partRows: PartRow[];
@@ -59,7 +60,7 @@ export default function PartsSection({ partRows, setPartRows, zapchastlar, mashi
                   })
                   .map(p => (
                     <option key={p.id} value={p.id}>
-                      {p.nom} {p.mashina !== 'UMUMIY' ? `(${p.mashina})` : ''} (balans: {p.balance ?? '?'})
+                      {p.nom} {p.mashina !== 'UMUMIY' ? `(${mashinaNomi(p.mashina)})` : ''} (balans: {p.balance ?? '?'})
                     </option>
                   ))}
               </select>

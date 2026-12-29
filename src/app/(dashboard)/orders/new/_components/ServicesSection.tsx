@@ -5,6 +5,7 @@ import { normalize } from '@/lib/normalize';
 import { Xodim, Xizmat } from '@/types';
 import { S, Assignment } from './formStyles';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   assignments: Assignment[];
@@ -110,7 +111,7 @@ export default function ServicesSection({
                       })
                       .map(s => (
                         <option key={s.id} value={s.id}>
-                          {s.nom} {s.mashina !== 'UMUMIY' ? `(${s.mashina})` : ''} — {s.narx.toLocaleString()} so'm
+                          {s.nom} {s.mashina !== 'UMUMIY' ? `(${mashinaNomi(s.mashina)})` : ''} — {s.narx.toLocaleString()} so'm
                         </option>
                       ))}
                   </select>

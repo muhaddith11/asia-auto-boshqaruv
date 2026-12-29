@@ -5,6 +5,7 @@ import { useStore } from '@/store/useStore';
 import { Layers, Boxes, PiggyBank, Wallet, TrendingUp, Target, Search } from 'lucide-react';
 import PageLayout from '@/components/layout/PageLayout';
 import { isCancelledHolat } from '@/lib/stock';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 const SEL: React.CSSProperties = {
   background: '#1a1c24',
@@ -157,7 +158,7 @@ export default function PartsInvestmentPage() {
                   </td>
                   <td style={{ padding: '12px 20px' }}>
                     <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--text3)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: 5, textTransform: 'uppercase' }}>
-                      {p.mashina}
+                      {mashinaNomi(p.mashina)}
                     </span>
                   </td>
                   <td style={{ padding: '12px 20px', textAlign: 'right', fontWeight: 800, color: 'var(--text)' }}>{p.boshida}</td>

@@ -9,6 +9,7 @@ import { Users, ClipboardList, Package, Banknote, Clock, ExternalLink, CheckCirc
 import AiForecast from '@/components/AiForecast';
 import BossBusinessReport from '@/components/BossBusinessReport';
 import Link from 'next/link';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 export default function Dashboard() {
   const { buyurtmalar, xodimlar, kassa } = useStore();
@@ -85,7 +86,7 @@ export default function Dashboard() {
                 <tbody>
                   {recentOrders.map((order) => (
                     <tr key={order.id}>
-                      <td style={{ fontWeight: 700 }}>{order.mashina}</td>
+                      <td style={{ fontWeight: 700 }}>{mashinaNomi(order.mashina)}</td>
                       <td><span className="badge-outline text-[11px]">{order.raqam}</span></td>
                       <td className="desktop-only text-center">
                         <span className={`status-badge ${order.holat === 'tulangan' ? 'status-done' : 'status-pending'}`}>

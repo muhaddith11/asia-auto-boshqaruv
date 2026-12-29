@@ -5,6 +5,7 @@ import { useStore } from '@/store/useStore';
 import { useRouter } from 'next/navigation';
 import { X, Plus, Package, CheckCircle2, DollarSign, Settings } from 'lucide-react';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaTanlovi } from '@/lib/mashinaNomi';
 
 export default function AddPartPage() {
   const router = useRouter();
@@ -85,7 +86,7 @@ export default function AddPartPage() {
                 className="w-full bg-[#1e212b] border border-[#2a2d3d] rounded-xl pl-12 pr-10 py-4 outline-none focus:border-amber-500/50 text-white text-[15px] font-medium transition-all appearance-none cursor-pointer"
               >
                 <option value="UMUMIY">Barcha mashinalar (Umumiy)</option>
-                {mashinalar.map(m => <option key={m} value={m}>{m}</option>)}
+                {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
               </select>
             </div>
           </div>

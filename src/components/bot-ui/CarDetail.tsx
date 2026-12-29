@@ -5,6 +5,7 @@ import { Car, Identity, updateStage, updateCarInfo, toggleWorkSession, addRasxod
 import PhoneInput from '@/components/PhoneInput';
 import toast from 'react-hot-toast';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   car: Car;
@@ -189,7 +190,7 @@ export default function CarDetail({ car, identity, onDone, onStay, onComplete, o
       {editMode ? (
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-3">
           <div className="flex items-center gap-2 text-base font-bold">
-            <CarIcon className="w-5 h-5 text-blue-400" /> {car.mashina}
+            <CarIcon className="w-5 h-5 text-blue-400" /> {mashinaNomi(car.mashina)}
           </div>
           <div>
             <label className="block text-sm text-gray-400 mb-1">Mashina raqami</label>
@@ -224,7 +225,7 @@ export default function CarDetail({ car, identity, onDone, onStay, onComplete, o
             <Pencil className="w-4 h-4" />
           </button>
           <div className="flex items-center gap-2 text-lg font-bold pr-8">
-            <CarIcon className="w-5 h-5 text-blue-400 shrink-0" /> {car.mashina}
+            <CarIcon className="w-5 h-5 text-blue-400 shrink-0" /> {mashinaNomi(car.mashina)}
           </div>
           {car.raqam && <div className="text-sm text-gray-300">🔢 {car.raqam}</div>}
           {car.tel && car.tel.replace(/\D/g, '').length > 3 && (

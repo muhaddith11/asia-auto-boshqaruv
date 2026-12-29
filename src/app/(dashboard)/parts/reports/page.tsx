@@ -7,6 +7,7 @@ import { fetchZapArchive } from '@/lib/zapArchiveClient';
 import { isRasxodZap, type ArchivedZap } from '@/lib/zapArchive';
 import { Search, TrendingUp, Target, Archive, List } from 'lucide-react';
 import PageLayout from '@/components/layout/PageLayout';
+import { mashinaNomi, mashinaTanlovi } from '@/lib/mashinaNomi';
 
 const SEL: React.CSSProperties = {
   background: '#1a1c24',
@@ -99,7 +100,7 @@ export default function PartReportsPage() {
         key: `${b.id}-${idx}`,
         sanaIso: z.vaqt || b.createdAt || b.created_at || null,
         orderId: b.id,
-        mashina: b.mashina || '',
+        mashina: mashinaNomi(b.mashina),
         raqam: b.raqam || '',
         ism: b.ism || '',
         holat: b.holat,
@@ -120,7 +121,7 @@ export default function PartReportsPage() {
       key: `arxiv-${a.id}`,
       sanaIso: a.sana || a.removed_at || null,
       orderId: a.order_id,
-      mashina: a.mashina,
+      mashina: mashinaNomi(a.mashina),
       raqam: a.raqam,
       ism: a.ism,
       holat: a.order_holat || '',
@@ -339,7 +340,7 @@ export default function PartReportsPage() {
             <select value={filters.mashina} onChange={e => setFilters({ ...filters, mashina: e.target.value })} style={SEL}>
               <option style={opt} value="">Barchasi (Mashina)</option>
               <option style={opt} value="Umumiy">Umumiy</option>
-              {mashinalar.map(m => <option key={m} style={opt} value={m}>{m}</option>)}
+              {mashinaTanlovi(mashinalar).map(m => <option key={m.value} style={opt} value={m.value}>{m.label}</option>)}
             </select>
 
             <div className="relative flex-1 min-w-[200px]">
@@ -386,7 +387,7 @@ export default function PartReportsPage() {
                     </td>
                     <td style={{ padding: '12px 20px' }}>
                       <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--text3)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: 5, textTransform: 'uppercase' }}>
-                        {p.mashina}
+                        {mashinaNomi(p.mashina)}
                       </span>
                     </td>
                     <td style={{ padding: '12px 20px', textAlign: 'right', fontWeight: 800, color: p.usageCount > 0 ? '#3b82f6' : 'var(--text3)' }}>

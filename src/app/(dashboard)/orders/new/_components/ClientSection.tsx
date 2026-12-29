@@ -8,6 +8,7 @@ import { normalize } from '@/lib/normalize';
 import { Mijoz, Xizmat } from '@/types';
 import { S, STATUS_TABS, OrderForm, Assignment } from './formStyles';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaTanlovi } from '@/lib/mashinaNomi';
 
 interface Props {
   form: OrderForm;
@@ -147,7 +148,7 @@ export default function ClientSection({
             }}
           >
             <option value="">— Mashinani tanlang —</option>
-            {mashinalar.map(m => <option key={m} value={m}>{m}</option>)}
+            {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
           </select>
         </div>
 

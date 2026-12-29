@@ -22,6 +22,7 @@ import { isCancelledHolat } from '@/lib/stock';
 import { buildPaymentTimeMap } from '@/lib/dailyReport';
 import { kassaFoyda } from '@/lib/realizedProfit';
 import { FileSpreadsheet } from 'lucide-react';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 const STATUS_CONFIG: Record<string, { label: string; bg: string; color: string }> = {
   yaratildi:              { label: 'Yaratildi',             bg: 'rgba(100,116,139,0.15)', color: '#94a3b8' },
@@ -157,7 +158,7 @@ export default function OrdersPage() {
       { key: 'id', label: 'ID' },
       { key: 'ism', label: 'Mijoz' },
       { key: 'tel', label: 'Telefon' },
-      { key: 'mashina', label: 'Mashina' },
+      { key: 'mashina', label: 'Mashina', format: (b) => mashinaNomi(b.mashina) },
       { key: 'raqam', label: 'Raqam' },
       { key: 'holat', label: 'Holat' },
       { key: 'srv', label: 'Xizmatlar' },
@@ -469,7 +470,7 @@ export default function OrdersPage() {
                         {/* Mashina */}
                         <td style={{ padding: '8px 10px' }}>
                           {(() => {
-                            const [brand, ...rest] = (b.mashina || '').split(' ');
+                            const [brand, ...rest] = mashinaNomi(b.mashina).split(' ');
                             const model = rest.join(' ');
                             return (
                               <div style={{ display: 'flex', flexDirection: 'column', lineHeight: '1.2' }}>

@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { useStore } from '@/store/useStore';
 import { exportToCSV } from '@/lib/export';
 import { Database, Download, FileSpreadsheet, Loader2, ShieldCheck } from 'lucide-react';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 export default function BackupPage() {
   const { mijozlar, buyurtmalar, ishxonaOperatsiyalar, tashqariOperatsiyalar, loadInitialData } = useStore();
@@ -44,7 +45,7 @@ export default function BackupPage() {
       { key: 'id', label: 'ID' },
       { key: 'ism', label: 'Ism' },
       { key: 'tel', label: 'Telefon' },
-      { key: 'mashina', label: 'Mashina' },
+      { key: 'mashina', label: 'Mashina', format: (r) => mashinaNomi(r.mashina) },
       { key: 'raqam', label: 'Raqam' },
       { key: 'qarzdorlik', label: 'Qarzdorlik' },
       { key: 'jami', label: 'Jami sarflagan' },
@@ -58,7 +59,7 @@ export default function BackupPage() {
       { key: 'id', label: 'ID' },
       { key: 'ism', label: 'Mijoz' },
       { key: 'tel', label: 'Telefon' },
-      { key: 'mashina', label: 'Mashina' },
+      { key: 'mashina', label: 'Mashina', format: (r) => mashinaNomi(r.mashina) },
       { key: 'raqam', label: 'Raqam' },
       { key: 'holat', label: 'Holat' },
       { key: 'srv', label: 'Xizmatlar' },

@@ -11,6 +11,7 @@ import {
   type CarInput, type CarSuggestion, type ItemInput, type RasxodCar,
 } from '@/lib/rasxodDaftar';
 import { btn, COLOR, fmt, iconBtn, inputStyle, labelStyle } from './styles';
+import { mashinaNomi, mashinaTanlovi } from '@/lib/mashinaNomi';
 
 // Mashina qo'shish (ma'lumot + birinchi rasxodlar) yoki tahrirlash (faqat ma'lumot).
 
@@ -35,7 +36,7 @@ export default function RasxodCarModal({ car, existingCars, onClose, onSubmit }:
   const [today] = useState(() => tashkentDate());
   const [initialForm] = useState(() => ({
     raqam: car?.raqam ?? '',
-    mashina: car?.mashina ?? '',
+    mashina: mashinaNomi(car?.mashina),
     mijoz: car?.mijoz ?? '',
     tel: car?.tel ?? '',
     izoh: car?.izoh ?? '',
@@ -240,7 +241,7 @@ export default function RasxodCarModal({ car, existingCars, onClose, onSubmit }:
                 style={inputStyle}
               />
               <datalist id="rd-mashina-list">
-                {mashinalar.map((m) => <option key={m} value={m} />)}
+                {mashinaTanlovi(mashinalar).map((m) => <option key={m.value} value={m.label} />)}
               </datalist>
             </div>
           </div>
@@ -249,7 +250,7 @@ export default function RasxodCarModal({ car, existingCars, onClose, onSubmit }:
             <div style={{ display: 'flex', gap: 8, padding: '10px 12px', borderRadius: 10, background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', fontSize: 12, color: '#fbbf24', lineHeight: 1.5 }}>
               <TriangleAlert size={15} style={{ flexShrink: 0, marginTop: 2 }} />
               <span>
-                {`Bu raqamli mashina daftarda bor: ${duplicate.mashina || duplicate.raqam}`}
+                {`Bu raqamli mashina daftarda bor: ${mashinaNomi(duplicate.mashina) || duplicate.raqam}`}
                 {duplicateQoldiq > 0 ? ` (qoldiq ${fmt(duplicateQoldiq)} so'm)` : ''}
                 {isEdit ? '.' : ". Yangi kartochka shart emas — o'sha mashinadagi «Rasxod qo'shish» orqali yozsa ham bo'ladi."}
               </span>

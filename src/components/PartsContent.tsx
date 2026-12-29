@@ -23,6 +23,7 @@ import { formatDigits, stripToDigits } from '@/lib/numberInput';
 import { useRole } from '@/lib/useRole';
 import { computeZapPool, type ZapPoolChiqim } from '@/lib/zapPool';
 import { createZapPoolChiqim, deleteZapPoolChiqim, fetchZapPoolChiqim } from '@/lib/zapPoolClient';
+import { mashinaNomi, mashinaTanlovi } from '@/lib/mashinaNomi';
 
 const S = {
   input: {
@@ -344,7 +345,7 @@ export default function PartsContent() {
                 >
                   <option value="">Barchasi</option>
                   <option value="Umumiy">Umumiy</option>
-                  {mashinalar.map(m => <option key={m} value={m}>{m}</option>)}
+                  {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
                 </select>
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none" size={14} />
               </div>
@@ -432,7 +433,7 @@ export default function PartsContent() {
                       </span>
                     </td>
                     <td className="px-6 py-5">
-                      <span className="text-slate-400 font-bold tracking-tight">{p.mashina}</span>
+                      <span className="text-slate-400 font-bold tracking-tight">{mashinaNomi(p.mashina)}</span>
                     </td>
                     <td className="px-6 py-5 text-right font-black text-slate-600 line-through">
                       {(p.sebestoimost || 0).toLocaleString()}
@@ -601,7 +602,7 @@ export default function PartsContent() {
                         style={{ colorScheme: 'dark' }}
                       >
                         <option value="UMUMIY" style={{ background: '#1a1c24', color: 'white' }}>Umumiy (Barcha markalar)</option>
-                        {mashinalar.map(m => <option key={m} value={m} style={{ background: '#1a1c24', color: 'white' }}>{m}</option>)}
+                        {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value} style={{ background: '#1a1c24', color: 'white' }}>{m.label}</option>)}
                       </select>
                     </div>
                  </div>

@@ -7,6 +7,7 @@ import {
   javonTavsif, javonTurInfo, partTur, qolSoni, qoldiq, sahnaInventari, sonniOqi, taxminTur,
   type JavonPart, type QolItem,
 } from '@/lib/konteyner';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // 3D konteyner ombori: chapda three.js sahna (containerScene.js), o'ngda panel.
 // Javonda ikki xil zapchast bor: ombordagilar (`parts`, javon raqami parts.javon da)
@@ -175,7 +176,7 @@ export default function KonteynerOmbor() {
     const rows: Hit[] = [];
     for (const p of parts) {
       if (p.javon && `${p.nom} ${p.mashina || ''} ${p.javon} ${javonTurInfo(partTur(p)).label}`.toLowerCase().includes(s)) {
-        rows.push({ key: `p${p.id}`, javon: p.javon, nom: p.nom, sub: p.mashina || '', qty: `${fmt(qoldiq(p))} ${p.bir || 'ta'}` });
+        rows.push({ key: `p${p.id}`, javon: p.javon, nom: p.nom, sub: mashinaNomi(p.mashina), qty: `${fmt(qoldiq(p))} ${p.bir || 'ta'}` });
       }
     }
     for (const it of qol) {
@@ -429,7 +430,7 @@ export default function KonteynerOmbor() {
                     <div key={p.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 10px 10px 12px', borderRadius: 10, background: C.panel }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span style={{ flex: 'none', width: 10, height: 10, borderRadius: 3, background: javonTurInfo(tur).color }} />
-                        <PartName nom={p.nom} sub={[p.mashina, 'ombordan'].filter(Boolean).join(' · ')} />
+                        <PartName nom={p.nom} sub={[mashinaNomi(p.mashina), 'ombordan'].filter(Boolean).join(' · ')} />
                         <span style={{ flex: 'none', font: `600 14px ${mono}`, color: n ? C.text : C.red }}>{n ? `${fmt(n)} ${p.bir || 'ta'}` : 'tugagan'}</span>
                       </div>
                       <div style={{ display: 'flex', gap: 8 }}>
@@ -511,7 +512,7 @@ export default function KonteynerOmbor() {
                       const n = qoldiq(p);
                       return (
                         <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 12px', borderRadius: 10, background: C.panel }}>
-                          <PartName nom={p.nom} sub={[p.mashina, p.javon && `hozir ${p.javon} da`].filter(Boolean).join(' · ')} />
+                          <PartName nom={p.nom} sub={[mashinaNomi(p.mashina), p.javon && `hozir ${p.javon} da`].filter(Boolean).join(' · ')} />
                           <span style={{ flex: 'none', font: `600 13px ${mono}`, color: n ? C.soft : C.red }}>{n ? fmt(n) : '0'}</span>
                           <button type="button" className="kz-btn" disabled={busy === `p${p.id}`}
                             onClick={() => patchJavon(p, { javon: sel }, `${p.nom} → ${sel}`)}

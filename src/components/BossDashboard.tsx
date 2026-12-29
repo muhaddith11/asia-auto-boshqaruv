@@ -7,6 +7,7 @@ import { kassaFoyda } from '@/lib/realizedProfit';
 import { isCancelledHolat } from '@/lib/stock';
 import AiForecast from '@/components/AiForecast';
 import { ClipboardList, Wallet, TrendingUp, TrendingDown, CreditCard, Receipt, Target, CheckCircle2 } from 'lucide-react';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Boshliq uchun ixcham bosh sahifa. Oddiy Dashboard (page.tsx) o'rniga ko'rsatiladi
@@ -152,7 +153,7 @@ export default function BossDashboard() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--border)' }}>
                       <div>
                         <div style={{ fontSize: 13, fontWeight: 700, color: 'white' }}>{q.ism}</div>
-                        <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 2 }}>{q.mashina} · #{q.id}</div>
+                        <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 2 }}>{mashinaNomi(q.mashina)} · #{q.id}</div>
                       </div>
                       <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--red)', whiteSpace: 'nowrap' }}>{fmt(q.qarz)} so&apos;m</div>
                     </div>
@@ -175,7 +176,7 @@ export default function BossDashboard() {
               {recentOrders.map((o) => (
                 <div key={o.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--border)' }}>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: 'white' }}>{o.mashina} <span className="badge-outline text-[10px]" style={{ marginLeft: 6 }}>{o.raqam}</span></div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: 'white' }}>{mashinaNomi(o.mashina)} <span className="badge-outline text-[10px]" style={{ marginLeft: 6 }}>{o.raqam}</span></div>
                     <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 2, textTransform: 'capitalize' }}>{o.holat}</div>
                   </div>
                   <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--green)', whiteSpace: 'nowrap' }}>{fmt(o.final)} so&apos;m</div>

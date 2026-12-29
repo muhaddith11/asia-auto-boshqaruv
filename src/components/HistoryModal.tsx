@@ -3,6 +3,7 @@ import React from 'react';
 import { X, Clock, User, Wrench, Package, Calendar, ChevronRight, Hash, ClipboardList, RotateCcw } from 'lucide-react';
 import { Buyurtma, Xodim } from '@/types';
 import { useStore } from '@/store/useStore';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface HistoryModalProps {
   order: Buyurtma;
@@ -59,7 +60,7 @@ export default function HistoryModal({ order, onClose }: HistoryModalProps) {
                 <div className="flex items-center gap-2 text-[10px] text-slate-500 font-black uppercase tracking-widest opacity-70">
                    <Hash size={12} /> Avto / Model
                 </div>
-                <div className="text-[14px] text-white font-black">{order?.mashina || "—"}</div>
+                <div className="text-[14px] text-white font-black">{mashinaNomi(order?.mashina) || "—"}</div>
              </div>
 
              <div className="bg-black/20 border border-white/5 p-4 rounded-2xl space-y-1.5 shadow-inner">

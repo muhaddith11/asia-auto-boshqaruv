@@ -11,6 +11,7 @@ const mockState = vi.hoisted(() => ({
   counters: {} as Record<string, number>,
   worker: null as null | { id: number; ism: string; is_admin: boolean; is_boss: boolean },
   sent: [] as string[],
+  texts: [] as string[],
 }));
 
 vi.mock('@/lib/supabaseClient', async () => {
@@ -23,7 +24,7 @@ vi.mock('next/server', async (importOriginal) => {
 });
 vi.mock('telegraf', () => ({
   Telegraf: class {
-    telegram = { sendMessage: async (chatId: string | number) => { mockState.sent.push(String(chatId)); return { message_id: 1 }; } };
+    telegram = { sendMessage: async (chatId: string | number, text: string) => { mockState.sent.push(String(chatId)); mockState.texts.push(text); return { message_id: 1 }; } };
   },
 }));
 vi.mock('@/lib/messageCleanup', () => ({ cleanupExpiredMessagesThrottled: () => {} }));
@@ -42,6 +43,7 @@ beforeEach(() => {
     for (const key of Object.keys(obj)) delete (obj as Record<string, unknown>)[key];
   }
   mockState.sent.length = 0;
+  mockState.texts.length = 0;
   // 1-so'rov — buyurtmani o'qish, 2-so'rov — shartli update().select('id')
   mockState.responses.orders = ({ index }) =>
     index === 0 ? { data: pendingOrder, error: null } : { data: [{ id: 2431 }], error: null };
@@ -120,6 +122,17 @@ describe('Chek nusxasi (admin + chek_nusxa xodimlari)', () => {
     expect(res.status).toBe(200);
     expect(mockState.sent.sort()).toEqual(['500', '600', '700']);
     expect(deleteRows().map((r) => r.chat_id)).toEqual([700]);
+  });
+
+  it('chekda "Boshqa" yozilmaydi, katalogga esa to\'liq nom bilan saqlanadi', async () => {
+    mockState.responses.workers = workersWith('700');
+    await price();
+    expect(mockState.texts.length).toBeGreaterThan(0);
+    for (const t of mockState.texts) {
+      expect(t).toContain('Avto: Swm');
+      expect(t).not.toMatch(/boshqa/i);
+    }
+    expect(mockState.calls.services_list?.insert?.[0]?.[0]).toMatchObject({ brand: 'BOSHQA', car_model: 'SWM' });
   });
 
   it('usta o\'zi chek_nusxa bo\'lsa — bir marta oladi, o\'chirilmaydi', async () => {

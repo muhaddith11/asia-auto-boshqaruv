@@ -17,6 +17,7 @@ import {
 import { Buyurtma, Xodim } from '@/types';
 import { useStore } from '@/store/useStore';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface PaymentModalProps {
   order: Buyurtma;
@@ -177,7 +178,7 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
                 </div>
                 <div className="flex justify-between items-center pb-3 border-b border-white/5">
                   <span className="text-[12px] text-slate-500 font-medium">Mashina</span>
-                  <span className="text-[13px] text-white font-bold uppercase tracking-tight">{order.mashina}</span>
+                  <span className="text-[13px] text-white font-bold uppercase tracking-tight">{mashinaNomi(order.mashina)}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-[12px] text-slate-500 font-medium">Raqam / VIN</span>

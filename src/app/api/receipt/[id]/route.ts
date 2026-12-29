@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import supabase from '@/lib/supabaseClient';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 export const dynamic = 'force-dynamic';
 
@@ -217,7 +218,7 @@ export async function GET(
     <div class="meta-row"><span class="meta-label">SANA</span><span class="meta-val">${now}</span></div>
     <div class="meta-row"><span class="meta-label">MIJOZ</span><span class="meta-val">${order.ism || ''}</span></div>
     ${order.raqam ? `<div class="meta-row"><span class="meta-label">RAQAM</span><span class="meta-val">${String(order.raqam).toUpperCase()}</span></div>` : ''}
-    <div class="meta-row"><span class="meta-label">MASHINA</span><span class="meta-val">${order.mashina || ''}</span></div>
+    <div class="meta-row"><span class="meta-label">MASHINA</span><span class="meta-val">${mashinaNomi(order.mashina)}</span></div>
   </div>
 
   <!-- XIZMATLAR -->

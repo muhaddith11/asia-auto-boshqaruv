@@ -4,6 +4,7 @@ import { Telegraf } from 'telegraf';
 import { logAudit } from '@/lib/audit';
 import { applyStockDelta } from '@/lib/stock';
 import { fetchAllRows } from '@/lib/fetchAllRows';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 const adminId = process.env.ADMIN_TELEGRAM_ID;
@@ -146,7 +147,7 @@ export async function POST(request: NextRequest) {
         
 👤 Mijoz: ${created.ism || '-'}
 📞 Tel: ${created.tel || '-'}
-🚗 Avto: ${created.mashina || '-'}
+🚗 Avto: ${mashinaNomi(created.mashina) || '-'}
 🔢 Raqam: ${created.raqam || '-'}
 🛠 Xizmatlar: ${created.srv?.toLocaleString() || 0} UZS
 ⚙️ Zapchastlar: ${created.zap?.toLocaleString() || 0} UZS

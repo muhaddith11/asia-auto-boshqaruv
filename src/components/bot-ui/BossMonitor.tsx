@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, Search, X } from 'lucide-react';
 import { Car, stageMeta, fmtTime, STAGES } from './botClient';
 import { BOLIMLAR, bolimMeta, normalizeBolim } from '@/lib/departments';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   cars: Car[];
@@ -148,7 +149,7 @@ export default function BossMonitor({ cars, onBack }: Props) {
           return (
             <div key={c.id} className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <div className="font-bold">{c.mashina} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}</div>
+                <div className="font-bold">{mashinaNomi(c.mashina)} {c.raqam && <span className="text-gray-400 font-normal">· {c.raqam}</span>}</div>
                 <span className="text-xs font-semibold px-2 py-1 rounded-lg whitespace-nowrap" style={{ background: meta.color + '22', color: meta.color }}>
                   {meta.emoji} {meta.label}
                 </span>

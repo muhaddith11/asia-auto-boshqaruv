@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2, Printer } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Car, Identity, setServicePrices } from './botClient';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   car: Car;
@@ -53,7 +54,7 @@ export default function PriceEntry({ car, identity, onDone, onBack }: Props) {
       </button>
 
       <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-1">
-        <div className="text-lg font-bold">{car.mashina}</div>
+        <div className="text-lg font-bold">{mashinaNomi(car.mashina)}</div>
         {car.raqam && <div className="text-sm text-gray-300">🔢 {car.raqam}</div>}
         <div className="text-xs text-gray-400">👤 {car.qabul_xodim_nomi}</div>
       </div>

@@ -21,6 +21,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { formatDigits, stripToDigits } from '@/lib/numberInput';
+import { mashinaNomi, mashinaTanlovi } from '@/lib/mashinaNomi';
 
 const S = {
   input: {
@@ -186,7 +187,7 @@ export default function ServicesContent() {
               >
                 <option value="">Barcha markalar</option>
                 <option value="UMUMIY">Umumiy (Barchasi)</option>
-                {mashinalar.map(m => <option key={m} value={m}>{m}</option>)}
+                {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
               </select>
               <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none group-focus-within:text-indigo-500 transition-colors" size={18} />
             </div>
@@ -246,7 +247,7 @@ export default function ServicesContent() {
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-[13px] font-bold text-slate-400 uppercase tracking-tight">{service.mashina}</span>
+                      <span className="text-[13px] font-bold text-slate-400 uppercase tracking-tight">{mashinaNomi(service.mashina)}</span>
                     </td>
                     <td className="px-6 py-4 text-[14px] font-black text-indigo-400">
                       {service.narx.toLocaleString()} sum
@@ -363,7 +364,7 @@ export default function ServicesContent() {
                         style={{ colorScheme: 'dark' }}
                       >
                         <option value="UMUMIY" style={{ background: '#1a1c24', color: 'white' }}>Umumiy (Barcha markalar)</option>
-                        {mashinalar.map(m => <option key={m} value={m} style={{ background: '#1a1c24', color: 'white' }}>{m}</option>)}
+                        {mashinaTanlovi(mashinalar).map(m => <option key={m.value} value={m.value} style={{ background: '#1a1c24', color: 'white' }}>{m.label}</option>)}
                       </select>
                     </div>
                  </div>

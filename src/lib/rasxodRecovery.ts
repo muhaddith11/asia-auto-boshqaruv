@@ -17,6 +17,7 @@
 import { isCancelledHolat } from './stock';
 import { isTolanganHisobda } from './hisobsizTolangan';
 import { buildPaymentDayMap, type DailyOpLike } from './dailyReport';
+import { mashinaNomi } from './mashinaNomi';
 
 export interface RasxodZapLike {
   nom?: string;
@@ -100,7 +101,7 @@ export function buildRasxodRows(
 
       rows.push({
         orderId: Number(b.id),
-        mashina: b.mashina || '',
+        mashina: mashinaNomi(b.mashina),
         raqam: b.raqam || '',
         mijoz: b.ism || '',
         nom: z.nom || z.name || 'Nomsiz',

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { X, Banknote, Wrench } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { Xodim } from '@/types';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 interface Props {
   worker: Xodim;
@@ -56,7 +57,7 @@ export default function WorkerHistoryModal({ worker, onClose }: Props) {
         ishlar.push({
           orderId: b.id,
           sana: b.sana || b.createdAt || '',
-          mashina: b.mashina || '—',
+          mashina: mashinaNomi(b.mashina) || '—',
           xizmatNom: s.nom || s.name || '—',
           xizmatNarx: s.narx || 0,
           topganPul: topgan,

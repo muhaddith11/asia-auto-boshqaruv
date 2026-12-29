@@ -9,6 +9,7 @@ import ConfirmModal from '@/components/ConfirmModal';
 import { 
   Plus, Search, User, Phone, Trash2, Edit3, Users, X, Save, Percent, ChevronDown
 } from 'lucide-react';
+import { mashinaNomi } from '@/lib/mashinaNomi';
 
 const S = {
   input: {
@@ -249,7 +250,7 @@ export default function ClientsContent() {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-slate-400 font-medium">{m.tel ? formatPhone(m.tel) : '—'}</td>
-                    <td className="px-6 py-4 text-slate-300 font-bold uppercase">{m.mashina || '—'}</td>
+                    <td className="px-6 py-4 text-slate-300 font-bold uppercase">{mashinaNomi(m.mashina) || '—'}</td>
                     <td className="px-6 py-4">
                       <span className="px-2 py-0.5 rounded bg-slate-500/10 text-slate-400 text-[10px] font-black tracking-widest border border-slate-500/20">
                         {m.raqam || '—'}
